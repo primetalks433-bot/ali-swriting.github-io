@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALI'S WRITING — Essays, Stories & Poetry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#fbf9f6; --surface:#ffffff; --ink:#1b1a18; --muted:#6d6a64;
+ --line:#e8e3da; --accent:#c2410c; --accent-soft:#fdf0e7; --shadow:0 10px 40px rgba(27,26,24,.08);
+}
+[data-theme="dark"]{
+ --bg:#131211; --surface:#1c1a18; --ink:#f3efe9; --muted:#a49f96;
+ --line:#2b2825; --accent:#f97316; --accent-soft:#241a13; --shadow:0 10px 40px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.7;transition:background .35s,color .35s}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;line-height:1.2;letter-spacing:-.02em}
+.urdu{font-family:'Noto Nastaliq Urdu',serif;line-height:2.2}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;height:74px}
+.logo{font-family:'Playfair Display',serif;font-size:1.28rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.logo span{color:var(--accent)}
+.nav ul{display:flex;gap:24px;list-style:none;margin-left:auto;font-size:.92rem;font-weight:500;color:var(--muted)}
+.nav ul a:hover{color:var(--accent)}
+.nav .tools{display:flex;gap:10px;align-items:center;margin-left:auto}
+.nav ul + .tools{margin-left:0}
+.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:1rem;display:grid;place-items:center;transition:.25s}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.burger{display:none}
+
+/* hero */
+.hero{padding:86px 0 66px;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 0%,var(--accent-soft),transparent 70%);z-index:-1}
+.kicker{display:inline-block;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--accent);margin-bottom:20px}
+.hero h1{font-size:clamp(2.3rem,6vw,4.2rem);max-width:16ch;margin:0 auto 20px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p{max-width:52ch;margin:0 auto 32px;color:var(--muted);font-size:1.06rem}
+.btn{display:inline-block;padding:13px 30px;border-radius:100px;background:var(--ink);color:var(--bg);font-weight:600;font-size:.92rem;border:1px solid var(--ink);cursor:pointer;transition:.25s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* featured */
+.featured{display:grid;grid-template-columns:1.05fr .95fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:80px}
+.featured .art{min-height:330px;background:linear-gradient(135deg,#c2410c,#7c2d12 60%,#1b1a18);position:relative;display:grid;place-items:center}
+.featured .art span{font-family:'Playfair Display',serif;font-size:6rem;color:rgba(255,255,255,.16);font-style:italic}
+.featured .txt{padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+.tag{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:14px}
+.featured h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:14px}
+.featured p{color:var(--muted);font-size:.96rem;margin-bottom:22px}
+.meta{font-size:.8rem;color:var(--muted);letter-spacing:.02em}
+.meta b{color:var(--ink);font-weight:600}
+
+/* section head */
+.shead{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.shead h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 16px;border-radius:100px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:.82rem;font-weight:500;cursor:pointer;font-family:inherit;transition:.2s}
+.chip:hover{color:var(--ink);border-color:var(--muted)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:26px;padding-bottom:80px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:.3s;display:flex;flex-direction:column;opacity:0;transform:translateY(22px)}
+.card.in{opacity:1;transform:none}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.thumb{height:180px;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:3rem;color:rgba(255,255,255,.9);font-style:italic}
+.g1{background:linear-gradient(135deg,#0f766e,#134e4a)}
+.g2{background:linear-gradient(135deg,#7c2d12,#c2410c)}
+.g3{background:linear-gradient(135deg,#3730a3,#1e1b4b)}
+.g4{background:linear-gradient(135deg,#9d174d,#4c0519)}
+.g5{background:linear-gradient(135deg,#a16207,#422006)}
+.g6{background:linear-gradient(135deg,#334155,#0f172a)}
+.card .body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:1.16rem;margin:8px 0 10px}
+.card p{font-size:.9rem;color:var(--muted);flex:1}
+.card .meta{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* newsletter */
+.news{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:52px 40px;text-align:center;margin-bottom:80px;box-shadow:var(--shadow)}
+.news h2{font-size:clamp(1.5rem,3.2vw,2.1rem);margin-bottom:12px}
+.news p{color:var(--muted);max-width:46ch;margin:0 auto 26px;font-size:.96rem}
+form{display:flex;gap:10px;max-width:440px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+input[type=email]{flex:1;min-width:200px;padding:13px 18px;border-radius:100px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.92rem;outline:none;transition:.2s}
+input[type=email]:focus{border-color:var(--accent)}
+.note{font-size:.82rem;color:var(--accent);margin-top:16px;min-height:20px;font-weight:500}
+
+/* post view */
+#post{display:none;padding:50px 0 80px}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:99;transition:width .1s}
+.article{max-width:700px;margin:0 auto}
+.back{display:inline-flex;gap:8px;align-items:center;font-size:.86rem;font-weight:600;color:var(--muted);cursor:pointer;margin-bottom:30px;background:none;border:0;font-family:inherit}
+.back:hover{color:var(--accent)}
+.article h1{font-size:clamp(1.9rem,4.4vw,3rem);margin:12px 0 18px}
+.article .lead{font-size:1.12rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:18px;margin:26px 0 32px}
+.article p{margin-bottom:20px;font-size:1.02rem}
+.article h2{font-size:1.5rem;margin:34px 0 14px}
+.article blockquote{font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;border-left:3px solid var(--accent);padding:6px 0 6px 22px;margin:30px 0;color:var(--ink)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:46px 0;text-align:center}
+footer .logo{display:block;margin-bottom:10px}
+footer p{font-size:.85rem;color:var(--muted)}
+footer .links{display:flex;gap:22px;justify-content:center;margin:18px 0;font-size:.86rem;color:var(--muted);flex-wrap:wrap}
+footer .links a:hover{color:var(--accent)}
+
+@media(max-width:860px){
+ .nav ul{display:none}
+ .burger{display:grid}
+ .featured{grid-template-columns:1fr}
+ .featured .art{min-height:200px}
+ .featured .txt{padding:32px 26px}
+ .hero{padding:60px 0 46px}
+ .news{padding:38px 24px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<header>
+ <div class="wrap nav">
+  <a href="#" class="logo" onclick="showHome();return false">ALI'S <span>WRITING</span></a>
+  <ul>
+   <li><a href="#" onclick="filter('all');return false">Home</a></li>
+   <li><a href="#" onclick="filter('Essays');return false">Essays</a></li>
+   <li><a href="#" onclick="filter('Stories');return false">Stories</a></li>
+   <li><a href="#" onclick="filter('Poetry');return false">Poetry</a></li>
+   <li><a href="#about">About</a></li>
+  </ul>
+  <div class="tools">
+   <button class="iconbtn" id="theme" title="Dark mode">◐</button>
+   <button class="iconbtn burger" onclick="document.querySelector('.nav ul').style.display='flex';this.style.display='none'" title="Menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main id="home">
+ <section class="hero wrap">
+  <span class="kicker">A personal blog</span>
+  <h1>Words that stay <em>after</em> the noise.</h1>
+  <p class="urdu" style="font-size:1.05rem">میرا نام علی ہے۔ میں لفظوں کے ذریعے وہ کہتا ہوں جو خاموشی نہیں کہہ سکتی۔</p>
+  <a href="#latest" class="btn">Start reading</a>
+  <a href="#about" class="btn ghost" style="margin-left:8px">About me</a>
+ </section>
+
+ <div class="wrap">
+  <div class="featured" id="featured"></div>
+
+  <div class="shead" id="latest">
+   <h2>Latest writing</h2>
+   <div class="filters" id="filters"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <section class="news" id="about">
+   <span class="kicker">Newsletter</span>
+   <h2>One honest letter, every Sunday.</h2>
+   <p>No spam, no noise. Just a new piece of writing, a book I'm reading, and one thought worth keeping.</p>
+   <form onsubmit="subscribe(event)">
+    <input type="email" placeholder="your@email.com" required>
+    <button class="btn" type="submit">Subscribe</button>
+   </form>
+   <div class="note" id="note"></div>
+  </section>
+ </div>
+</main>
+
+<section id="post">
+ <div class="wrap article" id="postBody"></div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <a href="#" class="logo" onclick="showHome();return false">ALI'S <span>WRITING</span></a>
+  <p class="urdu">خاموشی سے لکھی گئی باتیں سب سے بلند آواز ہوتی ہیں۔</p>
+  <div class="links">
+   <a href="#" onclick="filter('all');return false">Home</a>
+   <a href="#" onclick="filter('Essays');return false">Essays</a>
+   <a href="#" onclick="filter('Stories');return false">Stories</a>
+   <a href="#" onclick="filter('Poetry');return false">Poetry</a>
+   <a href="mailto:hello@aliswriting.com">Email</a>
+  </div>
+  <p>© 2026 Ali's Writing. All rights reserved.</p>
+ </div>
+</footer>
+
+<script>
+const POSTS=[
+ {t:"The Quiet Hours",c:"Essays",d:"2026-12-10",r:"6 min",g:"g2",x:"On why the hours nobody sees are the ones that build a life.",b:"There is a particular kind of hour — somewhere between three and five in the morning — that belongs to no one. The city is asleep, the phone is silent, and for a moment you are not a job title, not a follower count, not a person with unfinished things.\n\nI started writing in those hours because nothing else was loud enough to interrupt me. What I found there was not inspiration. It was honesty.\n\nMost of what we call productivity is just a way of avoiding the room where we keep our real questions. The quiet hours don't let you avoid them. They sit with you until you speak.",q:"The hours nobody sees are the ones that build a life."},
+ {t:"Letters I Never Sent",c:"Stories",d:"2026-12-04",r:"8 min",g:"g4",x:"A short story about a drawer full of unsent letters and one that finally left.",b:"My mother kept a drawer of letters she never sent. I found it the summer after she died, between folded bedsheets that still smelled of her.\n\nThere were letters to her sister, letters to a landlord, letters to a country she left at twenty-two. And one, at the bottom, addressed to me.\n\nI did not open it for three weeks. Some envelopes are heavier than others.",q:"Some envelopes are heavier than others."},
+ {t:"On Learning to Wait",c:"Essays",d:"2026-11-27",r:"5 min",g:"g1",x:"Patience is not a virtue you are born with. It is a muscle that aches.",b:"We have built a world where waiting is treated as a failure of systems. Two-day delivery, instant replies, skip the ad. And yet almost everything that matters — a marriage, a language, a body of work — is made entirely of waiting.\n\nPatience is not passivity. It is the decision to keep tending something that has not yet shown you its fruit.",q:"Patience is the decision to keep tending what has not yet shown fruit."},
+ {t:"City in Three Rains",c:"Poetry",d:"2026-11-19",r:"2 min",g:"g3",x:"Three short poems about Karachi, memory, and the smell of wet cement.",b:"i.\nthe first rain forgets\nhow to be gentle —\nit arrives like news\nnobody was ready for\n\nii.\nthe second rain is polite,\nit knocks before entering\nthe streets you grew up on\n\niii.\nthe third rain\ndoes not come at all,\nand that is the one\nthe city writes poems about",q:"The third rain does not come at all — and that is the one the city writes poems about."},
+ {t:"The Art of Noticing",c:"Notes",d:"2026-11-11",r:"4 min",g:"g5",x:"A writer's real skill is not vocabulary. It is attention.",b:"Anyone can learn to write a good sentence. Very few learn to sit still long enough to see what the sentence should be about.\n\nAttention is the whole job. Notice the way a shopkeeper counts change, the pause before someone says \"fine\", the specific blue of a wall at dusk. Collect these. They will pay you back years later in paragraphs.",q:"Attention is the whole job."},
+ {t:"On Leaving a City",c:"Stories",d:"2026-11-02",r:"7 min",g:"g6",x:"What you carry out of a place, and what refuses to leave with you.",b:"The last box is always the lightest and the hardest. You pack the books first, then the clothes, then the things that have no category — a ticket stub, a key to a door that is no longer yours.\n\nA city does not say goodbye. It simply stops including you in its mornings.",q:"A city does not say goodbye. It simply stops including you in its mornings."}
+];
+
+const grid=document.getElementById('grid'), filters=document.getElementById('filters');
+const cats=['all',...new Set(POSTS.map(p=>p.c))];
+filters.innerHTML=cats.map((c,i)=>`<button class="chip ${i?'':'on'}" onclick="filter('${c}',this)">${c==='all'?'All':c}</button>`).join('');
+
+let current='all';
+function filter(c,btn){
+ current=c;
+ document.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));
+ if(btn)btn.classList.add('on'); else document.querySelectorAll('.chip').forEach(b=>{if(b.textContent===(c==='all'?'All':c))b.classList.add('on')});
+ showHome(); render();
+}
+function render(){
+ grid.innerHTML=POSTS.filter(p=>current==='all'||p.c===current).map((p,i)=>`
+ <article class="card" onclick="openPost(${POSTS.indexOf(p)})">
+  <div class="thumb ${p.g}">${p.t.charAt(0)}</div>
+  <div class="body">
+   <span class="tag">${p.c}</span>
+   <h3>${p.t}</h3>
+   <p>${p.x}</p>
+   <div class="meta">${fmt(p.d)} · ${p.r} read</div>
+  </div>
+ </article>`).join('');
+ const obs=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*70);obs.unobserve(e.target)}}),{threshold:.1});
+ document.querySelectorAll('.card').forEach(c=>obs.observe(c));
+}
+function fmt(d){return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+
+const f=POSTS[0];
+document.getElementById('featured').innerHTML=`
+ <div class="art"><span>${f.t.charAt(0)}</span></div>
+ <div class="txt">
+  <span class="tag">Featured · ${f.c}</span>
+  <h2>${f.t}</h2>
+  <p>${f.x}</p>
+  <div class="meta"><b>Ali</b> · ${fmt(f.d)} · ${f.r} read</div>
+  <div style="margin-top:22px"><button class="btn" onclick="openPost(0)">Read the piece</button></div>
+ </div>`;
+
+function openPost(i){
+ const p=POSTS[i];
+ document.getElementById('home').style.display='none';
+ document.getElementById('post').style.display='block';
+ document.getElementById('postBody').innerHTML=`
+  <button class="back" onclick="showHome()">← Back to all writing</button>
+  <span class="tag">${p.c} · ${p.r} read</span>
+  <h1>${p.t}</h1>
+  <div class="meta"><b>By Ali</b> · ${fmt(p.d)}</div>
+  <p class="lead">${p.x}</p>
+  ${p.b.split('\n\n').map(t=>t.includes('\n')&&t.length<260?'<blockquote>'+t.replace(/\n/g,'<br>')+'</blockquote>':'<p>'+t+'</p>').join('')}
+  <blockquote>${p.q}</blockquote>
+  <div style="margin-top:44px;padding-top:28px;border-top:1px solid var(--line)">
+   <button class="back" onclick="showHome()">← More writing</button>
+  </div>`;
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function showHome(){
+ document.getElementById('post').style.display='none';
+ document.getElementById('home').style.display='block';
+ document.getElementById('prog').style.width='0';
+}
+
+// theme
+const root=document.documentElement;
+const saved=localStorage.getItem('theme');
+if(saved) root.dataset.theme=saved;
+else if(matchMedia('(prefers-color-scheme:dark)').matches) root.dataset.theme='dark';
+document.getElementById('theme').onclick=()=>{
+ const n=root.dataset.theme==='dark'?'light':'dark';
+ root.dataset.theme=n; localStorage.setItem('theme',n);
+};
+
+// progress
+addEventListener('scroll',()=>{
+ const h=document.body.scrollHeight-innerHeight;
+ document.getElementById('prog').style.width=(h>0?scrollY/h*100:0)+'%';
+});
+
+// newsletter
+function subscribe(e){
+ e.preventDefault();
+ const em=e.target.querySelector('input').value;
+ document.getElementById('note').textContent='شکریہ! '+em+' شامل کر دیا گیا ہے۔';
+ e.target.reset();
+}
+
+render();
+</script>
+</body>
+</html>
